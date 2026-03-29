@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>December 21 2025</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0f1a 0%, #0d1426 50%, #050812 100%);
+            color: #ebedf5;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url('https://www.transparenttextures.com/patterns/cubes.png') repeat;
+            opacity: 0.08;
+            pointer-events: none;
+        }
+
+        /* Rain animation */
+        .rain {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .rain::before,
+        .rain::after {
+            content: '';
+            position: absolute;
+            top: -10px;
+            width: 2px;
+            height: 2px;
+            background: rgba(150, 180, 255, 0.3);
+            animation: rain-fall linear infinite;
+        }
+
+        .rain::before {
+            left: 10%;
+            animation-duration: 1.2s;
+            animation-delay: 0s;
+        }
+
+        .rain::after {
+            left: 85%;
+            animation-duration: 1.8s;
+            animation-delay: 0.5s;
+        }
+
+        @keyframes rain-fall {
+            0% { transform: translateY(-10px) rotate(15deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(100vh) rotate(15deg); opacity: 0; }
+        }
+
+        /* Multiple raindrops */
+        .raindrop {
+            position: absolute;
+            width: 1px;
+            height: 20px;
+            background: linear-gradient(to bottom, rgba(180, 200, 255, 0.6) 0%, rgba(120, 150, 255, 0.2) 100%);
+            animation: rain-fall linear infinite;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+        }
+
+        .raindrop:nth-child(1) { left: 15%; animation-duration: 1.5s; animation-delay: 0.2s; }
+        .raindrop:nth-child(2) { left: 25%; animation-duration: 2.1s; animation-delay: 0.8s; }
+        .raindrop:nth-child(3) { left: 35%; animation-duration: 1.8s; animation-delay: 1.2s; }
+        .raindrop:nth-child(4) { left: 45%; animation-duration: 2.4s; animation-delay: 0.5s; }
+        .raindrop:nth-child(5) { left: 55%; animation-duration: 1.9s; animation-delay: 1.8s; }
+        .raindrop:nth-child(6) { left: 65%; animation-duration: 2.2s; animation-delay: 0.3s; }
+        .raindrop:nth-child(7) { left: 75%; animation-duration: 1.7s; animation-delay: 1.5s; }
+        .raindrop:nth-child(8) { left: 90%; animation-duration: 2.0s; animation-delay: 0.9s; }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            width: min(100%, 470px);
+            text-align: center;
+            background: rgba(7, 16, 33, 0.85);
+            padding: 52px 30px 36px;
+            border-radius: 16px;
+            border: 1px solid rgba(230, 230, 255, 0.13);
+            box-shadow: 0 30px 60px rgba(9, 16, 36, 0.55);
+            backdrop-filter: blur(10px);
+            animation: fadeIn 0.8s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(18px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-size: clamp(2rem, 4.5vw, 3rem);
+            letter-spacing: 0.16em;
+            color: #b4c7ff;
+            font-weight: 700;
+            margin-bottom: 8px;
+            text-shadow: 0 0 12px rgba(131, 148, 230, 0.4);
+        }
+
+        .sad-face {
+            font-size: 5.2rem;
+            color: #8a92ad;
+            margin-bottom: 12px;
+            animation: float 2.6s ease-in-out infinite, sad-glow 3s ease-in-out infinite alternate;
+            position: relative;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-8px) scale(1.01); }
+        }
+
+        @keyframes sad-glow {
+            0% { filter: drop-shadow(0 0 8px rgba(138, 146, 173, 0.3)); }
+            100% { filter: drop-shadow(0 0 16px rgba(138, 146, 173, 0.6)); }
+        }
+
+        .sad-elements {
+            position: relative;
+            height: 30px;
+            margin-bottom: 15px;
+        }
+
+        .tear {
+            position: absolute;
+            font-size: 1.5rem;
+            animation: tear-fall 4s ease-in-out infinite;
+            opacity: 0.7;
+        }
+
+        .tear:nth-child(1) {
+            left: 30%;
+            animation-delay: 0s;
+        }
+
+        .tear:nth-child(2) {
+            left: 60%;
+            animation-delay: 2s;
+        }
+
+        @keyframes tear-fall {
+            0% { transform: translateY(-10px) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.7; }
+            90% { opacity: 0.7; }
+            100% { transform: translateY(20px) rotate(180deg); opacity: 0; }
+        }
+
+        p {
+            margin-bottom: 22px;
+            line-height: 1.8;
+            color: #c9cfe4;
+            font-size: 1.05rem;
+            font-style: italic;
+            text-shadow: 0 0 8px rgba(201, 207, 228, 0.3);
+        }
+
+        .hint {
+            background: rgba(40, 52, 92, 0.5);
+            border-left: 4px solid #5f7ffe;
+            padding: 14px 16px;
+            margin-bottom: 24px;
+            border-radius: 10px;
+            box-shadow: inset 0 0 22px rgba(8, 14, 29, 0.5);
+            position: relative;
+        }
+
+        .hint::before {
+            content: '💔';
+            position: absolute;
+            top: -10px;
+            right: 10px;
+            font-size: 1.2rem;
+            opacity: 0.6;
+        }
+
+        .hint-label {
+            color: #a8b1d9;
+            margin-bottom: 4px;
+            font-weight: 600;
+            display: block;
+        }
+
+        .social-links {
+            position: fixed;
+            top: 14px;
+            right: 14px;
+            display: flex;
+            gap: 8px;
+            z-index: 10;
+            background: rgba(8, 16, 36, 0.8);
+            border-radius: 10px;
+            border: 1px solid rgba(147, 160, 225, 0.4);
+            padding: 6px 10px;
+            box-shadow: 0 6px 16px rgba(4, 8, 20, 0.55);
+        }
+
+        .social-links a {
+            text-decoration: none;
+            color: #c8d1e9;
+            font-size: 0.85rem;
+            font-weight: 700;
+            padding: 4px 6px;
+            border-radius: 6px;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .social-links a:hover {
+            background: rgba(106, 120, 216, 0.35);
+            color: #fefeff;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        input[type="password"] {
+            width: 100%;
+            padding: 14px 16px;
+            background: rgba(10, 17, 34, 0.95);
+            border: 1px solid rgba(138, 154, 225, 0.35);
+            color: #dee3ff;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        input[type="password"]:focus {
+            outline: none;
+            border-color: #c5d4ff;
+            box-shadow: 0 0 0 5px rgba(148, 170, 255, 0.13);
+        }
+
+        button {
+            width: 100%;
+            padding: 14px 18px;
+            border-radius: 10px;
+            border: 1px solid rgba(166, 190, 255, 0.35);
+            background: linear-gradient(135deg, #3e5cbf 0%, #2c3f81 100%);
+            color: #f8f9ff;
+            font-size: 1.05rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            transition: transform 0.18s ease, box-shadow 0.2s ease, background 0.2s ease;
+        }
+
+        button:hover {
+            background: linear-gradient(135deg, #4675f7 0%, #4562b5 100%);
+            box-shadow: 0 16px 26px rgba(33, 60, 147, 0.4);
+            transform: translateY(-1px);
+        }
+
+        button:active {
+            transform: translateY(1px);
+        }
+
+        .error {
+            margin-top: 16px;
+            font-size: 0.95rem;
+            color: #ffa8b6;
+            opacity: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: opacity 0.3s ease, max-height 0.3s ease;
+        }
+
+        .error.show {
+            opacity: 1;
+            max-height: 48px;
+        }
+    </style>
+</head>
+<body>
+    <div class="rain">
+        <div class="raindrop"></div>
+        <div class="raindrop"></div>
+        <div class="raindrop"></div>
+        <div class="raindrop"></div>
+        <div class="raindrop"></div>
+        <div class="raindrop"></div>
+        <div class="raindrop"></div>
+        <div class="raindrop"></div>
+    </div>
+
+    <div class="social-links" aria-label="Social links">
+        <a href="https://www.instagram.com/v1o_pel?igsh=ZDUwMHpmZnBrMmlh" target="_blank" rel="noopener noreferrer"><img src="so/instagram-icon-logo-symbol-free-png.webp" alt="Instagram" style="width: 24px; height: 24px;"></a>
+        <a href="https://www.facebook.com/Fathervios" target="_blank" rel="noopener noreferrer"><img src="so/facebook-logo-facebook-icon-transparent-free-png.webp" alt="Facebook" style="width: 24px; height: 24px;"></a>
+        <a href="https://www.tiktok.com/@biyo27?_r=1&_t=ZS-950jXdbiDrw" target="_blank" rel="noopener noreferrer"><img src="so/tiktok-logo-icon-social-media-icon-free-png.webp" alt="TikTok" style="width: 24px; height: 24px;"></a>
+    </div>
+
+    <div class="container">
+        <h1>LOCKED</h1>
+        <div class="sad-face">😢</div>
+        <div class="sad-elements">
+            <div class="tear">💧</div>
+            <div class="tear">💧</div>
+        </div>
+        <p>This place feels so empty without the right key... like a heart without its missing piece</p>
+
+        <div class="hint">
+            <span class="hint-label">💡 Hint:</span>
+            It's the exact date of our first filming in mapeh
+        </div>
+        
+        <form id="passwordForm">
+            <div class="form-group">
+                <input type="password" id="passwordInput" placeholder="Enter password..." required>
+            </div>
+            <button type="submit">Unlock</button>
+        </form>
+        
+        <div class="error" id="errorMsg">✗ Wrong password, try again</div>
+    </div>
+
+    <script>
+        const passwordForm = document.getElementById("passwordForm");
+        const passwordInput = document.getElementById("passwordInput");
+        const errorMsg = document.getElementById("errorMsg");
+
+        // Valid date variations for 2025/12/21 (December 21, 2025)
+        const validPasswords = [
+            // Numeric variations
+            "2025/12/21", "2025/21/12", "2025-12-21", "2025-21-12",
+            "12/21/2025", "21/12/2025", "12-21-2025", "21-12-2025",
+            "20251221", "20252112", "12212025", "21122025",
+            "12.21.2025", "21.12.2025", "2025.12.21", "2025.21.12",
+            
+            // Text-based variations (with commas)
+            "December 21, 2025", "december 21, 2025",
+            "December 21 2025", "december 21 2025",
+            "21 December 2025", "21 december 2025",
+            "21 December, 2025", "21 december, 2025",
+            "Dec 21, 2025", "dec 21, 2025",
+            "Dec 21 2025", "dec 21 2025",
+            "21 Dec 2025", "21 dec 2025",
+            "21 Dec, 2025", "21 dec, 2025",
+            
+            // Alternative text variations
+            "December 21st 2025", "december 21st 2025",
+            "December 21st, 2025", "december 21st, 2025",
+            "21st December 2025", "21st december 2025",
+            "21st December, 2025", "21st december, 2025",
+            "Dec 21st 2025", "dec 21st 2025",
+            "Dec 21st, 2025", "dec 21st, 2025",
+            "21st Dec 2025", "21st dec 2025",
+            "21st Dec, 2025", "21st dec, 2025"
+        ];
+
+        passwordForm.addEventListener("submit", function(e) {
+            e.preventDefault();
+            
+            if (validPasswords.includes(passwordInput.value)) {
+                window.location.href = "so/Page2.html";
+            } else {
+                errorMsg.classList.add("show");
+                passwordInput.value = "";
+                passwordInput.focus();
+                
+                setTimeout(() => {
+                    errorMsg.classList.remove("show");
+                }, 3000);
+            }
+        });
+    </script>
+</body>
+</html>

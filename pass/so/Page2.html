@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Take me back</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0f1a 0%, #0d1426 50%, #050812 100%);
+            color: #e8ecf5;
+            padding: 24px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url('https://www.transparenttextures.com/patterns/asfalt-dark.png') repeat;
+            opacity: 0.08;
+            pointer-events: none;
+        }
+
+        /* Rain animation */
+        .rain {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .raindrop {
+            position: absolute;
+            width: 1px;
+            height: 25px;
+            background: linear-gradient(to bottom, rgba(180, 200, 255, 0.4) 0%, rgba(120, 150, 255, 0.1) 100%);
+            animation: rain-fall linear infinite;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+        }
+
+        .raindrop:nth-child(1) { left: 5%; animation-duration: 1.5s; animation-delay: 0.2s; }
+        .raindrop:nth-child(2) { left: 15%; animation-duration: 2.1s; animation-delay: 0.8s; }
+        .raindrop:nth-child(3) { left: 25%; animation-duration: 1.8s; animation-delay: 1.2s; }
+        .raindrop:nth-child(4) { left: 35%; animation-duration: 2.4s; animation-delay: 0.5s; }
+        .raindrop:nth-child(5) { left: 45%; animation-duration: 1.9s; animation-delay: 1.8s; }
+        .raindrop:nth-child(6) { left: 55%; animation-duration: 2.2s; animation-delay: 0.3s; }
+        .raindrop:nth-child(7) { left: 65%; animation-duration: 1.7s; animation-delay: 1.5s; }
+        .raindrop:nth-child(8) { left: 75%; animation-duration: 2.0s; animation-delay: 0.9s; }
+        .raindrop:nth-child(9) { left: 85%; animation-duration: 1.6s; animation-delay: 0.1s; }
+        .raindrop:nth-child(10) { left: 95%; animation-duration: 2.3s; animation-delay: 1.3s; }
+
+        @keyframes rain-fall {
+            0% { transform: translateY(-10px) rotate(15deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(100vh) rotate(15deg); opacity: 0; }
+        }
+
+        .header {
+            text-align: center;
+            padding: 30px 20px;
+            border-bottom: 1px solid rgba(142, 150, 178, 0.45);
+            margin-bottom: 34px;
+            backdrop-filter: blur(3px);
+        }
+
+        h1 {
+            font-size: clamp(2rem, 5vw, 3rem);
+            color: #e3e9ff;
+            letter-spacing: 0.13em;
+            font-weight: 800;
+            text-shadow: 0 0 24px rgba(102, 128, 255, 0.35);
+            margin-bottom: 8px;
+        }
+
+        .sad-thought {
+            color: #b6bfdd;
+            font-style: italic;
+            font-size: 0.96rem;
+            letter-spacing: 0.06em;
+            position: relative;
+        }
+
+        .broken-heart {
+            animation: heart-break 3s ease-in-out infinite;
+            display: inline-block;
+        }
+
+        @keyframes heart-break {
+            0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.8; }
+            25% { transform: scale(1.1) rotate(-5deg); opacity: 1; }
+            50% { transform: scale(0.9) rotate(5deg); opacity: 0.6; }
+            75% { transform: scale(1.05) rotate(-3deg); opacity: 0.9; }
+        }
+
+        .container {
+            width: min(96%, 740px);
+            margin: 0 auto;
+            background: rgba(8, 17, 33, 0.85);
+            border-radius: 16px;
+            border: 1px solid rgba(115, 132, 193, 0.35);
+            box-shadow: 0 24px 52px rgba(3, 11, 26, 0.7);
+            padding: 32px;
+            backdrop-filter: blur(8px);
+        }
+
+        p {
+            color: #c1c8dd;
+            font-size: 1.08rem;
+            line-height: 1.75;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .fading-text {
+            opacity: 0.6;
+            font-style: italic;
+            animation: fade-in-out 4s ease-in-out infinite;
+        }
+
+        @keyframes fade-in-out {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 0.8; }
+        }
+
+        .music-note {
+            animation: music-bounce 2s ease-in-out infinite;
+            display: inline-block;
+        }
+
+        @keyframes music-bounce {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-3px) rotate(5deg); }
+            50% { transform: translateY(-6px) rotate(0deg); }
+            75% { transform: translateY(-3px) rotate(-5deg); }
+        }
+
+        .echo {
+            opacity: 0.7;
+            font-weight: bold;
+            color: #a8b5d6;
+            text-shadow: 0 0 8px rgba(168, 181, 214, 0.5);
+        }
+
+        .lonely {
+            animation: lonely-float 3s ease-in-out infinite;
+            display: inline-block;
+        }
+
+        @keyframes lonely-float {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-2px) scale(1.05); }
+        }
+
+        .divider {
+            background: linear-gradient(to right, transparent, rgba(154, 164, 223, 0.45), transparent);
+            height: 2px;
+            margin: 30px 0;
+            border-radius: 99px;
+        }
+
+        .song-section {
+            margin: 36px 0;
+            padding: 24px;
+            background: rgba(25, 38, 66, 0.7);
+            border-radius: 14px;
+            border: 1px solid rgba(142, 154, 223, 0.35);
+        }
+
+        .song-section h2 {
+            font-size: clamp(1.35rem, 3vw, 2rem);
+            text-align: center;
+            color: #d8e3ff;
+            margin-bottom: 18px;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+        }
+
+        .playlist-player {
+            background: rgba(16, 29, 57, 0.85);
+            border-radius: 12px;
+            border: 1px solid rgba(123, 146, 215, 0.45);
+            padding: 20px;
+        }
+
+        .now-playing h3 {
+            color: #f3f6ff;
+            font-size: 1.3rem;
+            margin-bottom: 2px;
+            font-weight: 700;
+        }
+
+        .now-playing p {
+            color: #abb3dc;
+            margin: 0;
+            font-size: 0.95rem;
+        }
+
+        #playlistAudio {
+            width: 100%;
+            margin: 14px 0;
+            background: rgba(21, 35, 61, 0.85);
+            border-radius: 6px;
+        }
+
+        .playlist-controls {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-bottom: 14px;
+        }
+
+        .playlist-btn,
+        .back-link {
+            border-radius: 10px;
+            border: 1px solid rgba(145, 160, 230, 0.47);
+            background: linear-gradient(135deg, #2a3e72 0%, #1b2b52 100%);
+            color: #d8e3ff;
+            padding: 10px 18px;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .playlist-btn:hover,
+        .back-link:hover {
+            background: linear-gradient(135deg, #3f5bb8 0%, #2d417b 100%);
+            transform: translateY(-1px);
+            box-shadow: 0 14px 24px rgba(41, 73, 149, 0.34);
+        }
+
+        .playlist-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .song-counter {
+            text-align: center;
+            color: #a9b0d5;
+            font-size: 0.93rem;
+            margin-top: 12px;
+        }
+
+        .custom-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin: 20px 0;
+            padding: 15px;
+            background: rgba(21, 35, 61, 0.85);
+            border-radius: 8px;
+            border: 1px solid rgba(123, 146, 215, 0.3);
+        }
+
+        .play-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: none;
+            background: linear-gradient(135deg, #4a90e2 0%, #357abd 100%);
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(74, 144, 226, 0.3);
+        }
+
+        .play-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(74, 144, 226, 0.5);
+        }
+
+        .play-btn.playing {
+            animation: pulse 1.5s infinite;
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+        }
+
+        .play-btn.playing::before {
+            content: '⏸';
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .progress-container {
+            flex: 1;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #4a90e2 0%, #357abd 100%);
+            border-radius: 4px;
+            width: 0%;
+            transition: width 0.1s ease;
+            position: relative;
+        }
+
+        .progress-bar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.3) 50%, transparent 100%);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .playlist-btn#nextBtn {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .playlist-btn#nextBtn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .playlist-btn#nextBtn:hover::before {
+            left: 100%;
+        }
+
+        .playlist-btn#nextBtn:active {
+            animation: nextBounce 0.3s ease;
+        }
+
+        @keyframes nextBounce {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1) translateX(5px); }
+            100% { transform: scale(1); }
+        }
+
+        .playlist-btn#nextBtn {
+            animation: nextGlow 2s infinite alternate;
+        }
+
+        @keyframes nextGlow {
+            0% { box-shadow: 0 0 5px rgba(74, 144, 226, 0.3); }
+            100% { box-shadow: 0 0 15px rgba(74, 144, 226, 0.6), 0 0 25px rgba(74, 144, 226, 0.3); }
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            border-top: 1px solid rgba(144, 152, 203, 0.35);
+            padding-top: 22px;
+        }
+
+        .social-links {
+            position: fixed;
+            top: 14px;
+            right: 14px;
+            display: flex;
+            gap: 8px;
+            z-index: 10;
+            background: rgba(8, 16, 36, 0.8);
+            border-radius: 10px;
+            border: 1px solid rgba(147, 160, 225, 0.4);
+            padding: 6px 10px;
+            box-shadow: 0 6px 16px rgba(4, 8, 20, 0.55);
+        }
+
+        .social-links a {
+            text-decoration: none;
+            color: #c8d1e9;
+            font-size: 0.85rem;
+            font-weight: 700;
+            padding: 4px 6px;
+            border-radius: 6px;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .social-links a:hover {
+            background: rgba(106, 120, 216, 0.35);
+            color: #fefeff;
+        }
+
+        @media (max-width: 640px) {
+            .container { padding: 22px; }
+            .header { padding: 24px 14px; }
+            p { font-size: 1rem; }
+            .social-links {
+                position: static;
+                margin: 0 auto 18px;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="rain">
+        <div class="raindrop"></div>
+        <div class="raindrop"></div>
+        <div class="raindrop"></div>
+        <div class="raindrop"></div>
+        <div class="raindrop"></div>
+        <div class="raindrop"></div>
+        <div class="raindrop"></div>
+        <div class="raindrop"></div>
+        <div class="raindrop"></div>
+        <div class="raindrop"></div>
+    </div>
+
+    <div class="header">
+        <h1>YOU MADE IT</h1>
+        <div class="sad-thought">~ the silence feels deeper now <span class="broken-heart">💔</span></div>
+    </div>
+
+    <div class="social-links" aria-label="Social links">
+        <a href="https://www.instagram.com/v1o_pel?igsh=ZDUwMHpmZnBrMmlh" target="_blank" rel="noopener noreferrer"><img src="instagram-icon-logo-symbol-free-png.webp" alt="Instagram" style="width: 24px; height: 24px;"></a>
+        <a href="https://www.facebook.com/Fathervios" target="_blank" rel="noopener noreferrer"><img src="facebook-logo-facebook-icon-transparent-free-png.webp" alt="Facebook" style="width: 24px; height: 24px;"></a>
+        <a href="https://www.tiktok.com/@biyo27?_r=1&_t=ZS-950jXdbiDrw" target="_blank" rel="noopener noreferrer"><img src="tiktok-logo-icon-social-media-icon-free-png.webp" alt="TikTok" style="width: 24px; height: 24px;"></a>
+    </div>
+
+    <div class="container">
+        <p>
+            Welcome to the other side of the password. This room feels different now that you're here. The walls are still dark, the light is still dim, but maybe that's okay. Sometimes the empty spaces are where we find what we're looking for... <span class="fading-text">and what we've lost</span>.
+        </p>
+
+        <div class="divider"></div>
+
+        <div class="song-section">
+            <h2>This Song Reminds Me of You <span class="music-note">🎵</span></h2>
+            <div class="playlist-player">
+                <div class="now-playing">
+                    <h3 id="nowPlayingTitle">Who Knows</h3>
+                    <p id="nowPlayingArtist">Daniel Caesar</p>
+                </div>
+
+                <img id="cryingCat" src="crying-cat-sad-cat.gif" alt="Crying Cat" style="display: none; width: 100px; height: 100px; margin: 10px auto; border-radius: 10px;">
+                
+                <audio id="playlistAudio" controls style="display: none;">
+                    <source src="Daniel Caesar - Who Knows (432Hz Audio).mp3" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+
+                <div class="custom-controls">
+                    <button class="play-btn" id="playBtn" onclick="togglePlay()">▶</button>
+                    <div class="progress-container">
+                        <div class="progress-bar" id="progressBar"></div>
+                    </div>
+                    <div class="time-display">
+                        <span id="currentTime">0:00</span> / <span id="duration">0:00</span>
+                    </div>
+                </div>
+
+                <div class="playlist-controls">
+                    <button class="playlist-btn" id="prevBtn" onclick="previousSong()">← Previous</button>
+                    <button class="playlist-btn" id="nextBtn" onclick="nextSong()">Next →</button>
+                </div>
+
+                <div class="song-counter">
+                    <span id="songCounter">Song 1 of 3</span>
+                </div>
+            </div>
+            <a href="https://im-not-throwing-away-my-shot.my.canva.site/" target="_blank" class="playlist-btn" style="display: inline-block; width: 100%; text-align: center; text-decoration: none; margin-top: 20px;">Game</a>
+        </div>
+
+        <div class="divider"></div>
+
+        <p>
+            I've been longing for you in the silence <span class="echo">echo</span>. Every song plays like an echo of what we had, what we could have been. The darkness feels less heavy when I remember your smile, but reality pulls me back... always back to this emptiness.
+        </p>
+
+        <p>
+            Missing you is my constant companion now <span class="lonely">😔</span>. I wonder if you feel the same way when you hear these songs, if somewhere in your heart you're thinking of me too. The distance between us feels infinite... like an ocean I can never cross.
+        </p>
+
+        <div class="footer">
+            <a href="../index.html" class="back-link">Return to the Start</a>
+        </div>
+    </div>
+
+    <script>
+        const playlist = [
+            {
+                title: "Who Knows",
+                artist: "Daniel Caesar",
+                src: "Daniel Caesar - Who Knows (432Hz Audio).mp3"
+            },
+            {
+                title: "Sorry Na",
+                artist: "Parokya ni Edgar",
+                src: "Parokya Ni Edgar - Sorry Na (Official Lyric Video).mp3"
+            },
+            {
+                title: "If You're Not Here",
+                artist: "Kamikazee",
+                src: "If You're Not Here.mp3"
+            }
+        ];
+
+        let currentIndex = 0;
+        const audio = document.getElementById("playlistAudio");
+        const titleEl = document.getElementById("nowPlayingTitle");
+        const artistEl = document.getElementById("nowPlayingArtist");
+        const prevBtn = document.getElementById("prevBtn");
+        const nextBtn = document.getElementById("nextBtn");
+        const counterEl = document.getElementById("songCounter");
+        const playBtn = document.getElementById("playBtn");
+        const progressBar = document.getElementById("progressBar");
+        const currentTimeEl = document.getElementById("currentTime");
+        const durationEl = document.getElementById("duration");
+        const progressContainer = document.querySelector(".progress-container");
+
+        function loadSong(index) {
+            currentIndex = index;
+            const song = playlist[index];
+            audio.src = song.src;
+            titleEl.textContent = song.title;
+            artistEl.textContent = song.artist;
+            counterEl.textContent = `Song ${index + 1} of ${playlist.length}`;
+            updateButtonStates();
+            updateDuration();
+            
+            // Show crying cat gif for "Sorry Na"
+            const cryingCat = document.getElementById("cryingCat");
+            if (song.title === "Sorry Na") {
+                cryingCat.style.display = "block";
+            } else {
+                cryingCat.style.display = "none";
+            }
+        }
+
+        function togglePlay() {
+            if (audio.paused) {
+                audio.play();
+                playBtn.classList.add("playing");
+            } else {
+                audio.pause();
+                playBtn.classList.remove("playing");
+            }
+        }
+
+        function nextSong() {
+            if (currentIndex < playlist.length - 1) {
+                loadSong(currentIndex + 1);
+                audio.play();
+                playBtn.classList.add("playing");
+            }
+        }
+
+        function previousSong() {
+            if (currentIndex > 0) {
+                loadSong(currentIndex - 1);
+                audio.play();
+                playBtn.classList.add("playing");
+            }
+        }
+
+        function updateButtonStates() {
+            prevBtn.disabled = currentIndex === 0;
+            nextBtn.disabled = currentIndex === playlist.length - 1;
+        }
+
+        function updateProgress() {
+            const progress = (audio.currentTime / audio.duration) * 100;
+            progressBar.style.width = progress + "%";
+            currentTimeEl.textContent = formatTime(audio.currentTime);
+        }
+
+        function updateDuration() {
+            durationEl.textContent = formatTime(audio.duration || 0);
+        }
+
+        function formatTime(seconds) {
+            const mins = Math.floor(seconds / 60);
+            const secs = Math.floor(seconds % 60);
+            return `${mins}:${secs.toString().padStart(2, '0')}`;
+        }
+
+        function setProgress(e) {
+            const width = progressContainer.clientWidth;
+            const clickX = e.offsetX;
+            const duration = audio.duration;
+            audio.currentTime = (clickX / width) * duration;
+        }
+
+        // Event listeners
+        audio.addEventListener("timeupdate", updateProgress);
+        audio.addEventListener("loadedmetadata", updateDuration);
+        audio.addEventListener("ended", function() {
+            playBtn.classList.remove("playing");
+            if (currentIndex < playlist.length - 1) {
+                nextSong();
+            }
+        });
+        audio.addEventListener("play", () => playBtn.classList.add("playing"));
+        audio.addEventListener("pause", () => playBtn.classList.remove("playing"));
+
+        progressContainer.addEventListener("click", setProgress);
+
+        // Initialize
+        loadSong(0);
+    </script>
+</body>
+</html>
